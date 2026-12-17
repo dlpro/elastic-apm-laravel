@@ -14,9 +14,15 @@ jobs:
 
     strategy:
       matrix:
-        php: [8.3, 8.4, 8.5]
+        php: ['8.3', '8.4', '8.5']
         laravel: ['12.*', '13.*']
         include:
+          - php: "8.3"
+            minimum: 80338
+          - php: "8.4"
+            minimum: 80429
+          - php: "8.5"
+            minimum: 80514
           - laravel: 12.*
             testbench: 10.*
           - laravel: 13.*
@@ -34,6 +40,14 @@ jobs:
           php-version: ${{ matrix.php }}
           tools: composer:v2
           coverage: xdebug
+        env:
+          update: 'true'
+
+      - name: Verify PHP security release
+        env:
+          PHP_MINIMUM: ${{ matrix.minimum }}
+        run: |
+          php -r 'exit(PHP_VERSION_ID >= (int) getenv("PHP_MINIMUM") && intdiv(PHP_VERSION_ID, 100) === intdiv((int) getenv("PHP_MINIMUM"), 100) ? 0 : 1);'
 
       - name: Get Composer Cache Directory
         id: composer-cache

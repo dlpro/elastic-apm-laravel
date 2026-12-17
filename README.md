@@ -34,7 +34,7 @@ In order to minimize potential dependency conflicts, this package does not dicta
 Require this package with composer:
 
 ```bash
-# Laravel 12+ and PHP 8.3+
+# Laravel 12+ and PHP 8.3.38+, 8.4.29+, 8.5.14+ or 8.6.1+
 composer require arkaitzgarro/elastic-apm-laravel
 ```
 
