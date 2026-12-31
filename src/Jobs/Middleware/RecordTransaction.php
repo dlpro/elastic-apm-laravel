@@ -17,8 +17,10 @@ class RecordTransaction
 
         ApmCollector::startMeasure('job_processing', 'job', 'processing', get_class($job) . ' processing');
 
-        $next($job);
-
-        ApmCollector::stopMeasure('job_processing');
+        try {
+            return $next($job);
+        } finally {
+            ApmCollector::stopMeasure('job_processing');
+        }
     }
 }
